@@ -567,7 +567,7 @@ describe("calculateMonthlyRent function", () => {
       const dayOfMonthRentDue = 1;
       const rentRateChangeFrequency = 1;
       const rentChangeRate = 0.1;
-    
+
       const result = calculateMonthlyRent(
         baseMonthlyRent,
         leaseStartDate,
@@ -577,7 +577,7 @@ describe("calculateMonthlyRent function", () => {
         rentRateChangeFrequency,
         rentChangeRate,
       );
-    
+
       expect(result).toHaveLength(3);
       expect(result).toMatchObject([
         { rentDueDate: new Date("2023-01-01T00:00:00"), rentAmount: 100, vacancy: true },
@@ -682,7 +682,7 @@ describe("calculateMonthlyRent function", () => {
       expect(result[2].rentDueDate).toEqual(new Date("2023-03-31T00:00:00"));
     });
   });
-  
+
   it("should not return rent due dates outside the window", () => {
     const baseMonthlyRent = 100.0;
     const rentRateChangeFrequency = 1;
@@ -703,10 +703,10 @@ describe("calculateMonthlyRent function", () => {
       rentChangeRate,
     );
 
-    const dueDates = result.map((rentRecord) => rentRecord.rentDueDate)
+    const dueDates = result.map((rentRecord) => rentRecord.rentDueDate);
 
-    expect(dueDates).not.toContainEqual(new Date("2023-01-15T00:00:00"))
-    expect(dueDates).not.toContainEqual(new Date("2023-03-15T00:00:00"))
+    expect(dueDates).not.toContainEqual(new Date("2023-01-15T00:00:00"));
+    expect(dueDates).not.toContainEqual(new Date("2023-03-15T00:00:00"));
     expect(dueDates).toEqual([new Date("2023-02-15T00:00:00")]);
   });
 });

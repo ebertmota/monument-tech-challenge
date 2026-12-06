@@ -39,7 +39,7 @@ export function calculateMonthlyRent(
 
   const monthlyRentRecords: MonthlyRentRecords = [];
   let rentAmount = baseMonthlyRent;
-  
+
   const monthStartDates = getFirstDaysOfMonthsBetween(windowStartDate, windowEndDate);
   monthStartDates.forEach((monthStartDate, monthsSinceWindowStart) => {
     const year = monthStartDate.getFullYear();
@@ -50,7 +50,8 @@ export function calculateMonthlyRent(
     const rentDueDate = new Date(year, month, rentDueDay);
     const vacancy = rentDueDate < leaseStartDate ? true : false;
 
-    const isRentChangeMonth = monthsSinceWindowStart > 0 && monthsSinceWindowStart % rentRateChangeFrequency === 0;
+    const isRentChangeMonth =
+      monthsSinceWindowStart > 0 && monthsSinceWindowStart % rentRateChangeFrequency === 0;
     const isRentedOnChangeDate = leaseStartDate < monthStartDate;
     const isChangeRentAllowed =
       (rentChangeRate > 0 && isRentedOnChangeDate) || (rentChangeRate < 0 && !isRentedOnChangeDate);
@@ -62,15 +63,15 @@ export function calculateMonthlyRent(
     const isLeaseMonth =
       year === leaseStartDate.getFullYear() && month === leaseStartDate.getMonth();
     const leaseDay = leaseStartDate.getDate();
-    const leaseStartsBeforeDueDay = leaseDay < rentDueDay
-    const shouldProrate = isLeaseMonth && leaseDay !== rentDueDay
+    const leaseStartsBeforeDueDay = leaseDay < rentDueDay;
+    const shouldProrate = isLeaseMonth && leaseDay !== rentDueDay;
     const prorateMonthDays = 30;
 
     let proRateRow: MonthlyRentRecord | undefined;
     if (shouldProrate) {
-      const fraction = leaseStartsBeforeDueDay ? 
-      (rentDueDay - leaseDay) / prorateMonthDays : 
-      1 - (leaseDay - rentDueDay) / prorateMonthDays;
+      const fraction = leaseStartsBeforeDueDay
+        ? (rentDueDay - leaseDay) / prorateMonthDays
+        : 1 - (leaseDay - rentDueDay) / prorateMonthDays;
 
       proRateRow = {
         vacancy: false,
@@ -80,10 +81,10 @@ export function calculateMonthlyRent(
     }
 
     const regularRow: MonthlyRentRecord = { vacancy, rentAmount, rentDueDate };
-    const rows: MonthlyRentRecords = [regularRow]
+    const rows: MonthlyRentRecords = [regularRow];
     if (proRateRow) {
-      if (leaseStartsBeforeDueDay) rows.unshift(proRateRow)
-      else rows.push(proRateRow)
+      if (leaseStartsBeforeDueDay) rows.unshift(proRateRow);
+      else rows.push(proRateRow);
     }
 
     rows.forEach((row) => {
