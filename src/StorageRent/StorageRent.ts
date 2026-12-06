@@ -101,7 +101,7 @@ export function calculateMonthlyRent(
 }
 
 /**
- * Calculates the first days of months between a date range
+ * Returns the first days of each month within a date range
  * @param startDate : The first date of the range (Date)
  * @param endDate : The last date of the range (Date)
  * @returns Array<Date>;
