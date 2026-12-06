@@ -45,13 +45,11 @@ export function calculateMonthlyRent(
     const year = monthStartDate.getFullYear();
     const month = monthStartDate.getMonth();
 
-    // Rent Due Date + Vacancy
     const lastDay = new Date(year, month + 1, 0).getDate();
     const rentDueDay = Math.min(dayOfMonthRentDue, lastDay);
     const rentDueDate = new Date(year, month, rentDueDay);
     const vacancy = rentDueDate < leaseStartDate ? true : false;
 
-    // Rent changes
     const isRentChangeMonth = monthsSinceWindowStart > 0 && monthsSinceWindowStart % rentRateChangeFrequency === 0;
     const isRentedOnChangeDate = leaseStartDate < monthStartDate;
     const isChangeRentAllowed =
@@ -61,7 +59,6 @@ export function calculateMonthlyRent(
       rentAmount = calculateNewMonthlyRent(rentAmount, rentChangeRate);
     }
 
-    // Pro rate
     const isLeaseMonth =
       year === leaseStartDate.getFullYear() && month === leaseStartDate.getMonth();
     const leaseDay = leaseStartDate.getDate();
