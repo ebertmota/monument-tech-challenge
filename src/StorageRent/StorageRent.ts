@@ -139,13 +139,4 @@ function calculateNewMonthlyRent(baseMonthlyRent: number, rentChangeRate: number
 function isLeapYear(year: number) {
   return year % 4 == 0 && year % 100 != 0;
 }
-
-/**
- Why isLeapYear was not used?
- 1. Javascript Date already calculate the last day considering leap years.
- 2. This helper has an implementation issue, is not considering divisions by 400
-
- Proposed fix:
- return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
- https://stackoverflow.com/questions/16353211/check-if-year-is-leap-year-in-javascript
-*/
+// return (year % 4 === 0 && year % 100 !== 0) || year % 400 === 0;
